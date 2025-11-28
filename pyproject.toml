@@ -1,0 +1,11 @@
+[project]
+name = "osrs-loot"
+version = "0.1.0"
+description = "Full stack web application for simulating Old School RuneScape loot."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.2",
+    "requests>=2.32.5",
+    "sqlalchemy>=2.0.44",
+]
