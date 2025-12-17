@@ -130,7 +130,7 @@ wheels = [
 ]
 
 [[package]]
-name = "loot-simulator"
+name = "osrs-loot"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
