@@ -8,12 +8,21 @@ from enum import Enum, auto
 from ..drops.drops import Drop, DropGroup
 from ..drops.tables import DropTable
 from ..loot.loot import LootItem
+from ..player.core import Player
 from ..utilities.math import is_successful, random_decision, weighted_decision
 from .core import Source
 
 
-# Enumerate the options that can be rolled on the primary uniques table
+class VardorvisData(Enum):
+    """Keys to use for source-specific player data."""
+
+    HAS_TABLET = "has_strangled_tablet"
+    VESTIGE_PROGRESS = "ultor_vestige_progress"
+
+
 class PrimaryUniqueOptions(Enum):
+    """Options that can be rolled on the primary uniques table."""
+
     VIRTUS_PIECE = auto()
     RING_PROGRESS = auto()
     CHROMIUM_INGOT = auto()
@@ -76,17 +85,19 @@ class Vardorvis(Source):
 
     def __init__(
         self,
+        player: Player,
         awakened: bool = False,
         perfect_kill: bool = False,
     ) -> None:
         """Initializes the Vardorvis object."""
+        self.player = player
         self.awakened = awakened
         self.perfect_kill = perfect_kill
 
         # Initialize instance variables
-        self._vestige_progress: int = 0
-        self._obtained_tablet: bool = False
-        # TODO: Move some of these to eventual Player class
+        # TODO: Move tablet check to CollectionLog when implement
+        self.player.data[VardorvisData.HAS_TABLET] = False
+        self.player.data[VardorvisData.VESTIGE_PROGRESS] = 0
 
     def simulate(self) -> list[LootItem]:
         """Simulates a roll on the drop table."""
@@ -104,7 +115,6 @@ class Vardorvis(Source):
                 if is_successful(1 / 5):
                     supples_loot = self._roll_supplies_loot()
                     drops.extend(supples_loot)
-
                 else:
                     standard_loot = self._roll_standard_loot()
                     drops.extend(standard_loot)
@@ -120,11 +130,11 @@ class Vardorvis(Source):
                 # Random Virtus robe piece
                 result.append(LootItem(random_decision(26241, 26243, 26245)))
             case PrimaryUniqueOptions.RING_PROGRESS:
-                self._vestige_progress += 1
-                if self._vestige_progress == 3:
+                self.player.data[VardorvisData.VESTIGE_PROGRESS] += 1
+                if self.player.data[VardorvisData.VESTIGE_PROGRESS] == 3:
                     # Drop Ultor vestige and reset progress
                     result.append(LootItem(28285))
-                    self._vestige_progress = 0
+                    self.player.data[VardorvisData.VESTIGE_PROGRESS] = 0
             case PrimaryUniqueOptions.CHROMIUM_INGOT:
                 result.append(LootItem(28276))  # Chromium ingot
             case PrimaryUniqueOptions.AXE_PIECE:
@@ -134,12 +144,13 @@ class Vardorvis(Source):
     def _roll_secondary_uniques(self) -> list[LootItem]:
         """Rolls the secondary uniques table."""
         result: list[LootItem] = []
-        # TODO: Revisit implementation once player class is implemented
+        # TODO: Move strangled tablet check to collection log
+        has_strangled_tablet = self.player.data[VardorvisData.HAS_TABLET]
         if is_successful(1 / 80):
             result.append(LootItem(28334))  # Awakener's orb
-        elif not self._obtained_tablet and is_successful(1 / 25):
+        elif not has_strangled_tablet and is_successful(1 / 25):
             result.append(LootItem(28330))  # Strangled tablet
-            self._obtained_tablet = True
+            self.player.data[VardorvisData.HAS_TABLET] = True
         elif is_successful(1 / 200):  # TODO: Rate should be dynamic
             result.append(LootItem(28268))  # Blood quartz
         return result
@@ -167,4 +178,5 @@ class Vardorvis(Source):
         # TODO: Revisit implementation once player class is implemented
         if is_successful(1 / 3000):
             result.append(LootItem(28248))  # Butch pet
+        # TODO: Check for clue scroll eligibility and slayer task
         return result
