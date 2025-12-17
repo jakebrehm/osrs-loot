@@ -19,7 +19,7 @@ class LootItem:
 
 
 class Loot:
-    """Loot from the simulation of a Monster."""
+    """Loot from the simulation of a drop source."""
 
     def __init__(self, drops: list[LootItem] | None = None) -> None:
         """"""  # TODO: Docstring

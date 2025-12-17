@@ -1,5 +1,5 @@
 """
-Contains code related to monster drops.
+Contains code related to drops from a drop source.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ class AnyDrop(Protocol):  # TODO: Move to core
 
 
 class Drop:
-    """A drop from a Monster, comprised of one or more Item objects."""
+    """A drop from a drop source, comprised of one or more Item objects."""
 
     def __init__(
         self,

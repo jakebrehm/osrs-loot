@@ -1,5 +1,5 @@
 """
-Contains code related to monster drop tables.
+Contains code related to drop tables for a drop source.
 """
 
 from collections import namedtuple
@@ -11,7 +11,7 @@ TableItem = namedtuple("TableItem", ["drop", "rate"])
 
 
 class DropTable:
-    """Represents a monster's drop table.
+    """Represents a drop source's drop table.
 
     The intention of the loot table is to allow for easy organization and
     resolvability of drops. It is by no means required to implement a drop

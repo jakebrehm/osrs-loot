@@ -1,5 +1,5 @@
 """
-Code related to the Vardorvis monster.
+Code related to the Vardorvis drop source.
 """
 
 import math
@@ -9,6 +9,7 @@ from ..drops.drops import Drop, DropGroup
 from ..drops.tables import DropTable
 from ..loot.loot import LootItem
 from ..utilities.math import is_successful, random_decision, weighted_decision
+from .core import Source
 
 
 # Enumerate the options that can be rolled on the primary uniques table
@@ -68,10 +69,10 @@ STANDARD_TABLE.add(Drop(554, 120), rate=1 / 100)  # Fire rune
 # STANDARD_TABLE.raise_for_rates()  # TODO: Standard loot does not add to 1?
 
 
-class Vardorvis:  # TODO: Inherit from protocol
-    """Represents the Vardorvis monster."""
+class Vardorvis(Source):
+    """Represents the Vardorvis drop source."""
 
-    display_name: str = "Vardorvis"
+    display_name: str = "Vardorvis"  # TODO: Implement in protocol
 
     def __init__(
         self,
