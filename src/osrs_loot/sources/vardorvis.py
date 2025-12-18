@@ -81,7 +81,7 @@ STANDARD_TABLE.add(Drop(554, 120), rate=1 / 100)  # Fire rune
 class Vardorvis(Source):
     """Represents the Vardorvis drop source."""
 
-    display_name: str = "Vardorvis"  # TODO: Implement in protocol
+    DISPLAY_NAME: str = "Vardorvis"
 
     def __init__(
         self,
@@ -95,7 +95,7 @@ class Vardorvis(Source):
         self.perfect_kill = perfect_kill
 
         # Initialize instance variables
-        # TODO: Move tablet check to CollectionLog when implement
+        # TODO: Move tablet check to CollectionLog when implemented
         self.player.data[VardorvisData.HAS_TABLET] = False
         self.player.data[VardorvisData.VESTIGE_PROGRESS] = 0
 
