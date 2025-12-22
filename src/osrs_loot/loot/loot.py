@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 @dataclass
 class LootItem:
-    """"""  # TODO: Docstring
+    """Simple structure containing information about a drop/loot."""
 
     item_id: int
     quantity: int = 1
@@ -22,15 +22,15 @@ class Loot:
     """Loot from the simulation of a drop source."""
 
     def __init__(self, drops: list[LootItem] | None = None) -> None:
-        """"""  # TODO: Docstring
+        """Initializes the Loot instance."""
         self.drops = drops if drops is not None else []
 
     def add(self, drop: LootItem) -> None:
-        """"""  # TODO: Docstring
+        """Adds a single loot item to the internal loot collection."""
         self.drops.append(drop)
 
     def add_all(self, drops: list[LootItem]) -> None:
-        """"""  # TODO: Docstring
+        """Adds a list of loot items to the internal loot collection."""
         self.drops.extend(drops)
 
     def get(self) -> list[LootItem]:
@@ -40,11 +40,14 @@ class Loot:
     def collect(self) -> dict[int, int]:
         """Gets a condenses list of unique drops and their quantities."""
         result: dict[int, int] = {}
-        ...  # TODO: Implement
         for drop in self.drops:
             result[drop.item_id] = result.get(drop.item_id, 0) + drop.quantity
         return result
 
+    def __contains__(self, value: int) -> bool:
+        """Determines if the specified value is in the stored loot."""
+        return value in [i.item_id for i in self.drops]
+
     def __repr__(self) -> str:
-        """"""  # TODO: Docstring
-        return f"Loot({self.drops})"  # TODO: Update
+        """Returns a string representation of the instance."""
+        return f"Loot({self.drops})"
